@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:efectos="clr-namespace:AsistenciasApp.Effects"
+             x:Class="AsistenciasApp.Views.Login.LoginPage"
+             NavigationPage.HasNavigationBar="False"
+             Background="{StaticResource FondoLogin}">
+
+    <!-- SafeAreaEdges="None": el fondo de espera cubre toda la pantalla -->
+    <Grid SafeAreaEdges="None">
+        <!-- Contenido con scroll: cabe en pantallas chicas y con el teclado abierto -->
+        <ScrollView>
+            <!-- VerticalOptions="Center" deja la tarjeta a media pantalla -->
+            <StackLayout Spacing="0" Padding="18,24" VerticalOptions="Center">
+
+                <!-- Tarjeta blanca, como la del login web -->
+                <Border Padding="22,26" StrokeShape="RoundRectangle 20" StrokeThickness="0" BackgroundColor="White">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,4" Radius="12" Opacity="0.15" />
+                    </Border.Shadow>
+                    <StackLayout Spacing="14">
+
+                        <!-- Marca: logo | Plataforma Listas de Asistencias -->
+                        <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="12">
+                            <Image Source="logo_mabe.png" WidthRequest="120" HeightRequest="40"
+                                   Aspect="AspectFit" VerticalOptions="Center" />
+                            <BoxView WidthRequest="1" Color="{StaticResource Divisor}" VerticalOptions="Fill" />
+                            <Label Text="Plataforma&#10;Listas de Asistencias"
+                                   FontFamily="{StaticResource FuenteNegrita}" FontSize="14"
+                                   TextColor="{StaticResource AzulMabe}" VerticalOptions="Center" />
+                        </StackLayout>
+
+                        <Label Text="Iniciar Sesión" FontFamily="{StaticResource FuenteNegrita}"
+                               FontSize="22" HorizontalOptions="Center" Margin="0,8,0,0" />
+                        <BoxView Style="{StaticResource Linea}" />
+
+                        <!-- Usuario -->
+                        <Border Style="{StaticResource Campo}">
+                            <Grid ColumnDefinitions="48,*" ColumnSpacing="0">
+                                <Label Text="{StaticResource IcoUsuario}" Style="{StaticResource IconoCampo}" />
+                                <Entry x:Name="txtUsuario" Grid.Column="1"
+                                       Placeholder="Usuario"
+                                       Text="{Binding Usuario, Mode=TwoWay}">
+                                    <Entry.Effects>
+                                        <efectos:SinBordeEffect />
+                                    </Entry.Effects>
+                                </Entry>
+                            </Grid>
+                            
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Value="True"
+                                             Binding="{Binding Source={x:Reference txtUsuario}, Path=IsFocused}">
+                                    <Setter Property="Stroke" Value="{StaticResource Calipso}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                        </Border>
+
+                        <!-- Contraseña -->
+                        <Border Style="{StaticResource Campo}">
+                            <Grid ColumnDefinitions="48,*,48" ColumnSpacing="0">
+                                <Label Text="{StaticResource IcoLlave}" Style="{StaticResource IconoCampo}" />
+                                <Entry x:Name="txtContrasena" Grid.Column="1"
+                                       Placeholder="Contraseña"
+                                       IsPassword="True"
+                                       Text="{Binding Contrasena, Mode=TwoWay}"
+                                       ReturnType="Done"
+                                       ReturnCommand="{Binding ValidaSesion}">
+                                    <Entry.Effects>
+                                        <efectos:SinBordeEffect />
+                                    </Entry.Effects>
+                                </Entry>
+                                <!-- Ojo tachado (fa-eye-slash) mientras la contraseña está oculta -->
+                                <Label x:Name="lblOjo" Grid.Column="2" Text="&#xf070;"
+                                       FontFamily="{StaticResource Iconos}" FontSize="18"
+                                       TextColor="{StaticResource Calipso}"
+                                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="AlternarContrasena" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Grid>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Value="True"
+                                             Binding="{Binding Source={x:Reference txtContrasena}, Path=IsFocused}">
+                                    <Setter Property="Stroke" Value="{StaticResource Calipso}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                        </Border>
+
+                        <BoxView Style="{StaticResource Linea}" />
+
+                        <!-- Botón: ícono y texto juntos al centro -->
+                        <Border Style="{StaticResource BotonPrincipal}">
+                            <StackLayout Orientation="Horizontal" Spacing="10"
+                                         HorizontalOptions="Center" VerticalOptions="Center">
+                                <Label Text="{StaticResource IcoPuerta}" FontFamily="{StaticResource Iconos}"
+                                       FontSize="18" TextColor="White" VerticalOptions="Center" />
+                                <Label Text="Iniciar Sesión" FontFamily="{StaticResource FuenteNegrita}"
+                                       FontSize="17" TextColor="White" VerticalOptions="Center" />
+                            </StackLayout>
+                            <Border.GestureRecognizers>
+                                <!-- Command valida la sesión; Tapped hace el efecto visual del toque -->
+                                <TapGestureRecognizer Command="{Binding ValidaSesion}" Tapped="BotonPresionado" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </StackLayout>
+                </Border>
+
+                <Label x:Name="lblVersion" FontSize="12" Opacity="0.6"
+                       TextColor="{StaticResource GrisOscuro}"
+                       HorizontalOptions="Center" Margin="0,18,0,0" />
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Espera: tapa la pantalla mientras valida -->
+        <Grid IsVisible="{Binding IsRunning}" BackgroundColor="#401E3746" SafeAreaEdges="None">
+            <Border HorizontalOptions="Center" VerticalOptions="Center" StrokeShape="RoundRectangle 16" StrokeThickness="0"
+                   Padding="28,22" BackgroundColor="White">
+                <StackLayout Spacing="12">
+                    <ActivityIndicator IsRunning="{Binding IsRunning}" Color="{StaticResource Calipso}"
+                                       WidthRequest="44" HeightRequest="44" HorizontalOptions="Center" />
+                    <Label Text="Por favor espere" FontFamily="{StaticResource FuenteSemi}" FontSize="15" />
+                </StackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,30 @@
+# Archivos que genera la compilación
+[Bb]in/
+[Oo]bj/
+*.log
+*.binlog
+
+# Configuración personal del editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Instaladores generados
+*.apk
+*.aab
+*.ipa
+*.msix
+
+# Llaves y certificados para firmar la app (nunca se suben)
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.mobileprovision
+
+# Archivos del sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store

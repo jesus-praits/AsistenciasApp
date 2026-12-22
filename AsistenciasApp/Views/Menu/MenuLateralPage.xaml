@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<FlyoutPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="AsistenciasApp.Views.Menu.MenuLateralPage"
+            FlyoutLayoutBehavior="Popover">
+
+    <FlyoutPage.Flyout>
+        <ContentPage Title="Menú" BackgroundColor="White">
+            <!-- SafeAreaEdges: el encabezado llega hasta arriba; abajo se respeta la barra del teléfono -->
+            <Grid RowDefinitions="Auto,*,Auto" SafeAreaEdges="None,None,None,Container">
+
+                <!-- Encabezado -->
+                <StackLayout Padding="20,40,20,20" Spacing="4"
+                             BackgroundColor="{StaticResource AzulMarino}">
+                    <Label Text="{StaticResource IcoUsuario}" FontFamily="{StaticResource Iconos}"
+                           FontSize="32" TextColor="White" />
+                    <Label Text="{Binding NombreUsuario}" FontFamily="{StaticResource FuenteSemi}"
+                           FontSize="18" TextColor="White" />
+                </StackLayout>
+
+                <!-- Cerrar sesión -->
+                <Border Grid.Row="2" Style="{StaticResource BotonPrincipal}" Margin="20">
+                    <StackLayout Orientation="Horizontal" Spacing="10"
+                                 HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label Text="{StaticResource IcoPuerta}" FontFamily="{StaticResource Iconos}"
+                               FontSize="18" TextColor="White" VerticalOptions="Center" />
+                        <Label Text="Cerrar sesión" FontFamily="{StaticResource FuenteNegrita}"
+                               FontSize="17" TextColor="White" VerticalOptions="Center" />
+                    </StackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding CierraSesion}" />
+                    </Border.GestureRecognizers>
+                </Border>
+            </Grid>
+        </ContentPage>
+    </FlyoutPage.Flyout>
+</FlyoutPage>

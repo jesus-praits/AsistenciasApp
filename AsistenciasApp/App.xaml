@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- UserAppTheme="Light": la app siempre se ve en claro, igual que en Xamarin -->
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenciasApp.App"
+             UserAppTheme="Light">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Paleta del portal Listas de Asistencias (Helper.css y login.css) -->
+            <Color x:Key="AzulMarino">#1E3746</Color>
+            <!-- lblVMar: textos y títulos -->
+            <Color x:Key="Calipso">#00C3CD</Color>
+            <!-- lblCalipso: acentos -->
+            <Color x:Key="Baige">#CCC2B2</Color>
+            <!-- lblBaige: íconos de los campos -->
+            <Color x:Key="Marfil">#EDE8DE</Color>
+            <Color x:Key="GrisClaro">#D2DCE1</Color>
+            <!-- bordes y líneas -->
+            <Color x:Key="GrisOscuro">#415564</Color>
+            <Color x:Key="AzulMabe">#008AB0</Color>
+            <!-- nombre de la plataforma -->
+            <Color x:Key="Divisor">#B9C2C9</Color>
+            <Color x:Key="TextoTenue">#99415564</Color>
+            <!-- placeholder: GrisOscuro al 60 % -->
+
+            <!-- Fuentes -->
+            <x:String x:Key="Fuente">Outfit</x:String>
+            <x:String x:Key="FuenteSemi">OutfitSemiBold</x:String>
+            <x:String x:Key="FuenteNegrita">OutfitBold</x:String>
+            <x:String x:Key="Iconos">FASolid</x:String>
+
+            <!-- Íconos de Font Awesome 6 -->
+            <x:String x:Key="IcoUsuario">&#xf007;</x:String>
+            <!-- fa-user -->
+            <x:String x:Key="IcoLlave">&#xf084;</x:String>
+            <!-- fa-key -->
+            <x:String x:Key="IcoPuerta">&#xf52b;</x:String>
+            <!-- fa-door-open -->
+
+            <LinearGradientBrush x:Key="FondoLogin" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FDFDFD" Offset="0" />
+                <GradientStop Color="#EAEAEA" Offset="1" />
+            </LinearGradientBrush>
+
+            <!-- Textos: Outfit y azul marino en toda la app -->
+            <Style TargetType="Label">
+                <Setter Property="FontFamily" Value="{StaticResource Fuente}" />
+                <Setter Property="TextColor" Value="{StaticResource AzulMarino}" />
+            </Style>
+
+            <Style TargetType="Entry">
+                <Setter Property="FontFamily" Value="{StaticResource Fuente}" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="TextColor" Value="{StaticResource AzulMarino}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource TextoTenue}" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <!-- Caja de cada campo, como los input-group del portal -->
+            <Style x:Key="Campo" TargetType="Border">
+                <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Stroke" Value="{StaticResource GrisClaro}" />
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="HeightRequest" Value="52" />
+            </Style>
+
+            <!-- Ícono a la izquierda del campo -->
+            <Style x:Key="IconoCampo" TargetType="Label">
+                <Setter Property="FontFamily" Value="{StaticResource Iconos}" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="TextColor" Value="{StaticResource Baige}" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+                <Setter Property="VerticalTextAlignment" Value="Center" />
+            </Style>
+
+            <!-- Línea divisoria  -->
+            <Style x:Key="Linea" TargetType="BoxView">
+                <Setter Property="HeightRequest" Value="1" />
+                <Setter Property="Color" Value="{StaticResource GrisClaro}" />
+            </Style>
+
+            <!-- Botón principal en forma de píldora -->
+            <Style x:Key="BotonPrincipal" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource AzulMarino}" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 26" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="HeightRequest" Value="52" />
+                <Setter Property="Padding" Value="0" />
+            </Style>
+
+            <Style TargetType="NavigationPage">
+                <Setter Property="BarBackgroundColor" Value="{StaticResource AzulMarino}" />
+                <Setter Property="BarTextColor" Value="White" />
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
