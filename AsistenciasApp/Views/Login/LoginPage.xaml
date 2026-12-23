@@ -22,10 +22,10 @@
 
                         <!-- Marca: logo | Plataforma Listas de Asistencias -->
                         <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="12">
-                            <Image Source="logo_mabe.png" WidthRequest="120" HeightRequest="40"
+                            <Image Source="logo_praits_mediano.png" WidthRequest="120" HeightRequest="40"
                                    Aspect="AspectFit" VerticalOptions="Center" />
                             <BoxView WidthRequest="1" Color="{StaticResource Divisor}" VerticalOptions="Fill" />
-                            <Label Text="Plataforma&#10;Listas de Asistencias"
+                            <Label Text="Plataforma&#10;de Asistencias"
                                    FontFamily="{StaticResource FuenteNegrita}" FontSize="14"
                                    TextColor="{StaticResource AzulMabe}" VerticalOptions="Center" />
                         </StackLayout>
