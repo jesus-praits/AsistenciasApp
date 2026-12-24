@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:dto="clr-namespace:AsistenciasApp.Dto"
+             x:Class="AsistenciasApp.Views.Asistencias.AsistenciasPage"
+             Title="Asistencias"
+             Background="{StaticResource FondoLogin}">
+
+    <ContentPage.Resources>
+        <!-- Botón sin seleccionar: blanco con texto azul marino -->
+        <Style x:Key="BotonFiltro" TargetType="Button">
+            <Setter Property="FontFamily" Value="{StaticResource FuenteSemi}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="HeightRequest" Value="48" />
+            <Setter Property="CornerRadius" Value="24" />
+            <Setter Property="BorderWidth" Value="1" />
+            <Setter Property="BorderColor" Value="{StaticResource GrisClaro}" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="TextColor" Value="{StaticResource AzulMarino}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" RowSpacing="16" Padding="0,18,0,0">
+
+        <!-- Botones: el elegido se sombrea en azul marino -->
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="18,0">
+            <Button Text="Entradas" Style="{StaticResource BotonFiltro}" Command="{Binding MuestraEntradas}">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button" Binding="{Binding VerEntradas}" Value="True">
+                        <Setter Property="BackgroundColor" Value="{StaticResource AzulMarino}" />
+                        <Setter Property="TextColor" Value="White" />
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+            <Button Grid.Column="1" Text="Salidas" Style="{StaticResource BotonFiltro}" Command="{Binding MuestraSalidas}">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button" Binding="{Binding VerEntradas}" Value="False">
+                        <Setter Property="BackgroundColor" Value="{StaticResource AzulMarino}" />
+                        <Setter Property="TextColor" Value="White" />
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+        </Grid>
+
+        <!-- Lista: repite la tarjeta por cada asistencia -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding ListaAsistencias}">
+            <CollectionView.EmptyView>
+                <Label Text="No hay registros" HorizontalOptions="Center" Margin="0,40" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="dto:DtoAsistencia">
+                    <Border Margin="18,0" Padding="16" StrokeShape="RoundRectangle 14"
+                        Stroke="{StaticResource GrisClaro}" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+
+                            <!-- Datos -->
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding TIPO}" FontFamily="{StaticResource FuenteNegrita}"
+                                       FontSize="17" TextColor="{StaticResource AzulMabe}" />
+                                <Label Text="{Binding FECHA_HORA, StringFormat='Fecha: {0:dd/MM/yyyy}'}" />
+                                <Label Text="{Binding FECHA_HORA, StringFormat='Hora: {0:hh:mm tt}'}" />
+                                <Label Text="{Binding ID_DISPOSITIVO, StringFormat='Dispositivo: {0}'}"
+                                       FontSize="12" TextColor="{StaticResource GrisOscuro}" />
+                            </VerticalStackLayout>
+
+                            <!-- Aprobada con: huella, o rostro si es Face ID -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                <Label Text="{StaticResource IcoHuella}" FontFamily="{StaticResource Iconos}"
+                                       FontSize="32" TextColor="{StaticResource Calipso}" HorizontalOptions="Center">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding APROBADA_CON}" Value="Face ID">
+                                            <Setter Property="Text" Value="{StaticResource IcoRostro}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Label Text="{Binding APROBADA_CON}" FontSize="12" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

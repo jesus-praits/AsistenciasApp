@@ -28,5 +28,10 @@
 	</array>
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/appicon.appiconset</string>
+
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Usamos tu ubicación para registrar dónde marcas tu entrada o salida.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Usamos la cámara para tomar tu foto al registrar tu asistencia.</string>
 </dict>
 </plist>

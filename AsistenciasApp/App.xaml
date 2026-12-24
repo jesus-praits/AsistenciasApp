@@ -41,6 +41,15 @@
             <!-- fa-key -->
             <x:String x:Key="IcoPuerta">&#xf52b;</x:String>
             <!-- fa-door-open -->
+            <x:String x:Key="IcoInicio">&#xf015;</x:String>
+            <!-- fa-house -->
+            <x:String x:Key="IcoAsistencias">&#xf274;</x:String>
+            <!-- fa-calendar-check -->
+            <x:String x:Key="IcoHuella">&#xf577;</x:String>
+            <!-- fa-fingerprint -->
+            <x:String x:Key="IcoRostro">&#xf118;</x:String>
+            <!-- fa-face-smile -->
+
 
             <LinearGradientBrush x:Key="FondoLogin" StartPoint="0,0" EndPoint="1,1">
                 <GradientStop Color="#FDFDFD" Offset="0" />
@@ -99,6 +108,8 @@
                 <Setter Property="BarBackgroundColor" Value="{StaticResource AzulMarino}" />
                 <Setter Property="BarTextColor" Value="White" />
             </Style>
+            
+            
 
         </ResourceDictionary>
     </Application.Resources>

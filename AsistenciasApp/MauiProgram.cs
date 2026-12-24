@@ -4,6 +4,9 @@ using AsistenciasApp.ViewModel.Menu;
 using AsistenciasApp.Views.Login;
 using AsistenciasApp.Views.Menu;
 using Microsoft.Extensions.Logging;
+using AsistenciasApp.ViewModel.Asistencias;
+using AsistenciasApp.Views.Asistencias;
+
 
 namespace AsistenciasApp
 {
@@ -24,6 +27,8 @@ namespace AsistenciasApp
                 {
 #if ANDROID
                     effects.Add<SinBordeEffect, Platforms.Android.Effects.SinBordeEffectDroid>();
+#elif IOS
+                    effects.Add<SinBordeEffect, Platforms.iOS.Effects.SinBordeEffectIOS>();
 #endif
                 })
                 .ConfigureFonts(fonts =>
@@ -50,6 +55,7 @@ namespace AsistenciasApp
             containerRegistry.RegisterForNavigation<LoginPage, LoginViewModel>();
             containerRegistry.RegisterForNavigation<MenuPrincipalPage, MenuPrincipalViewModel>();
             containerRegistry.RegisterForNavigation<MenuLateralPage, MenuLateralViewModel>();
+            containerRegistry.RegisterForNavigation<AsistenciasPage, AsistenciasViewModel>();
         }
     }
 }

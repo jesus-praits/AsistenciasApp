@@ -18,6 +18,26 @@
                            FontSize="18" TextColor="White" />
                 </StackLayout>
 
+                <!-- Opciones -->
+                <VerticalStackLayout Grid.Row="1" Padding="0,8">
+                    <Grid ColumnDefinitions="32,*" ColumnSpacing="12" Padding="20,14">
+                        <Label Text="{StaticResource IcoInicio}" FontFamily="{StaticResource Iconos}"
+               FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Inicio" FontSize="16" VerticalOptions="Center" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AbrePantalla}" CommandParameter="MenuPrincipalPage" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <Grid ColumnDefinitions="32,*" ColumnSpacing="12" Padding="20,14">
+                        <Label Text="{StaticResource IcoAsistencias}" FontFamily="{StaticResource Iconos}"
+               FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Asistencias" FontSize="16" VerticalOptions="Center" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AbrePantalla}" CommandParameter="AsistenciasPage" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </VerticalStackLayout>
+
                 <!-- Cerrar sesión -->
                 <Border Grid.Row="2" Style="{StaticResource BotonPrincipal}" Margin="20">
                     <StackLayout Orientation="Horizontal" Spacing="10"

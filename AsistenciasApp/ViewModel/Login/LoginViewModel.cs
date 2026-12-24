@@ -1,4 +1,6 @@
 ﻿using AsistenciasApp.Dto;
+using AsistenciasApp.Dto;
+using AsistenciasApp.Helpers;
 
 namespace AsistenciasApp.ViewModel.Login
 {
@@ -63,7 +65,7 @@ namespace AsistenciasApp.ViewModel.Login
                 }
 
                 GuardarUsuario(respuesta);
-
+                await PedirPermisos();
                 var resultado = await NavigationService.NavigateAsync("//MenuLateralPage/NavigationPage/MenuPrincipalPage");
                 if (!resultado.Success)
                     Console.WriteLine("Error al navegar: " + resultado.Exception);
@@ -73,6 +75,24 @@ namespace AsistenciasApp.ViewModel.Login
                 IsRunning = false;
                 Console.WriteLine("Error: ValidarSesion " + e);
             }
+        }
+
+        // Pide ubicación y cámara; si falta alguno, ofrece abrir los ajustes
+        private async Task PedirPermisos()
+        {
+            bool ubicacion = await Permisos.Pedir<Permissions.LocationWhenInUse>();
+            bool camara = await Permisos.Pedir<Permissions.Camera>();
+
+            if (ubicacion && camara)
+                return;
+
+            bool abrirAjustes = await PageDialogService.DisplayAlertAsync(
+                "Permisos necesarios",
+                "Para registrar tu asistencia se necesitan la ubicación precisa y la cámara.",
+                "Abrir ajustes", "Ahora no");
+
+            if (abrirAjustes)
+                AppInfo.ShowSettingsUI();
         }
 
         // simula al servidor

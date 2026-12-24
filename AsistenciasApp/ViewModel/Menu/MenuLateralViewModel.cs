@@ -12,15 +12,24 @@ namespace AsistenciasApp.ViewModel.Menu
         }
 
         public DelegateCommand CierraSesion { get; set; }
+        public DelegateCommand<string> AbrePantalla { get; set; }
 
         public MenuLateralViewModel(INavigationService navigationService, IPageDialogService pageDialogService)
             : base(navigationService, pageDialogService)
         {
             CierraSesion = new DelegateCommand(CerrarSesion);
+            AbrePantalla = new DelegateCommand<string>(AbrirPantalla);
 
             DtoUsuario? datos = ObtenerUsuario();
             if (datos != null)
                 NombreUsuario = datos.NOMBRE_USUARIO;
+        }
+
+        private async void AbrirPantalla(string pantalla)
+        {
+            var resultado = await NavigationService.NavigateAsync("NavigationPage/" + pantalla);
+            if (!resultado.Success)
+                Console.WriteLine("Error al navegar: " + resultado.Exception);
         }
 
         private async void CerrarSesion()
