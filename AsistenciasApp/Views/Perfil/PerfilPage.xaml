@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenciasApp.Views.Perfil.PerfilPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource FondoApp}">
+
+    <ContentPage.Resources>
+        <Style x:Key="IconoDato" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource Iconos}" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="TextColor" Value="{StaticResource AzulMabe}" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+        <Style x:Key="NombreDato" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource Fuente}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="TextColor" Value="{StaticResource AzulMarino}" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+        <Style x:Key="ValorDato" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource FuenteSemi}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="TextColor" Value="{StaticResource AzulMarino}" />
+            <Setter Property="HorizontalOptions" Value="End" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="24,4,24,20">
+
+        <!-- Regresar -->
+        <Label Text="{StaticResource IcoRegresar}" FontFamily="{StaticResource Iconos}" FontSize="21"
+               WidthRequest="48" HeightRequest="48" HorizontalOptions="Start" VerticalTextAlignment="Center"
+               SemanticProperties.Description="Regresar">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding Regresa}" />
+            </Label.GestureRecognizers>
+        </Label>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="0,12,0,0">
+
+                <!-- Inicial, nombre e ID -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18" Margin="0,0,0,26">
+                    <Border WidthRequest="84" HeightRequest="84" StrokeShape="RoundRectangle 42" StrokeThickness="0"
+                            BackgroundColor="{StaticResource AzulMarino}">
+                        <Label Text="{Binding Inicial}" FontFamily="{StaticResource FuenteSemi}" FontSize="36"
+                               TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                        <Label Text="{Binding NombreUsuario}" FontFamily="{StaticResource FuenteSemi}" FontSize="24" />
+                        <Label Text="{Binding IdUsuario}" FontSize="16" TextColor="{StaticResource GrisOscuro}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Datos: filas de 54 para el texto y de 1 para la línea -->
+                <BoxView Style="{StaticResource Linea}" />
+                <Grid ColumnDefinitions="24,*,Auto" ColumnSpacing="14" RowDefinitions="54,1,54,1,54,1,54,1">
+                    <Label Grid.Row="0" Text="&#xf3cf;" Style="{StaticResource IconoDato}" />
+                    <Label Grid.Row="0" Grid.Column="1" Text="Dispositivo" Style="{StaticResource NombreDato}" />
+                    <Label Grid.Row="0" Grid.Column="2" Text="{Binding Dispositivo}" Style="{StaticResource ValorDato}" />
+                    <BoxView Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource Linea}" />
+
+                    <Label Grid.Row="2" Text="&#xf3c5;" Style="{StaticResource IconoDato}" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="Ubicación" Style="{StaticResource NombreDato}" />
+                    <Label Grid.Row="2" Grid.Column="2" Text="{Binding Ubicacion}" Style="{StaticResource ValorDato}" />
+                    <BoxView Grid.Row="3" Grid.ColumnSpan="3" Style="{StaticResource Linea}" />
+
+                    <Label Grid.Row="4" Text="&#xf030;" Style="{StaticResource IconoDato}" />
+                    <Label Grid.Row="4" Grid.Column="1" Text="Cámara" Style="{StaticResource NombreDato}" />
+                    <Label Grid.Row="4" Grid.Column="2" Text="{Binding Camara}" Style="{StaticResource ValorDato}" />
+                    <BoxView Grid.Row="5" Grid.ColumnSpan="3" Style="{StaticResource Linea}" />
+
+                    <Label Grid.Row="6" Text="&#xf05a;" Style="{StaticResource IconoDato}" />
+                    <Label Grid.Row="6" Grid.Column="1" Text="Versión" Style="{StaticResource NombreDato}" />
+                    <Label Grid.Row="6" Grid.Column="2" Text="{Binding Version}" Style="{StaticResource ValorDato}" />
+                    <BoxView Grid.Row="7" Grid.ColumnSpan="3" Style="{StaticResource Linea}" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Grid.Row="2" Text="Cerrar sesión" Command="{Binding CierraSesion}"
+                FontFamily="{StaticResource FuenteSemi}" FontSize="17" HeightRequest="56" CornerRadius="28"
+                BackgroundColor="Transparent" TextColor="{StaticResource RojoPraits}"
+                BorderColor="{StaticResource GrisClaro}" BorderWidth="1.5" />
+    </Grid>
+</ContentPage>

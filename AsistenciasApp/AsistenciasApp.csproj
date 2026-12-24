@@ -74,7 +74,19 @@
 	</ItemGroup>
 	
 	<ItemGroup>
-	  <MauiXaml Update="Views\Asistencias\AsistenciasPage.xaml">
+	  <Compile Update="Views\Asistencias\AsistenciasView.xaml.cs">
+	    <DependentUpon>AsistenciasView.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <MauiXaml Update="Views\Asistencias\AsistenciasView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Menu\InicioView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Perfil\PerfilPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>

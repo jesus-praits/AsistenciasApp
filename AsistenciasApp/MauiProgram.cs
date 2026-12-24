@@ -4,8 +4,9 @@ using AsistenciasApp.ViewModel.Menu;
 using AsistenciasApp.Views.Login;
 using AsistenciasApp.Views.Menu;
 using Microsoft.Extensions.Logging;
-using AsistenciasApp.ViewModel.Asistencias;
-using AsistenciasApp.Views.Asistencias;
+using AsistenciasApp.Services;
+using AsistenciasApp.ViewModel.Perfil;
+using AsistenciasApp.Views.Perfil;
 
 
 namespace AsistenciasApp
@@ -54,8 +55,9 @@ namespace AsistenciasApp
             containerRegistry.RegisterForNavigation<NavigationPage>();
             containerRegistry.RegisterForNavigation<LoginPage, LoginViewModel>();
             containerRegistry.RegisterForNavigation<MenuPrincipalPage, MenuPrincipalViewModel>();
-            containerRegistry.RegisterForNavigation<MenuLateralPage, MenuLateralViewModel>();
-            containerRegistry.RegisterForNavigation<AsistenciasPage, AsistenciasViewModel>();
+            containerRegistry.RegisterForNavigation<PerfilPage, PerfilViewModel>();
+
+            containerRegistry.RegisterSingleton<IAsistenciaService, AsistenciaServiceSimulado>();
         }
     }
 }

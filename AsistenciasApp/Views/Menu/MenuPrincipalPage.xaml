@@ -1,9 +1,180 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:menu="clr-namespace:AsistenciasApp.Views.Menu"
+             xmlns:asistencias="clr-namespace:AsistenciasApp.Views.Asistencias"
              x:Class="AsistenciasApp.Views.Menu.MenuPrincipalPage"
-             Title="Inicio">
-    <StackLayout Padding="30" Spacing="20" VerticalOptions="Center">
-        <Label Text="{Binding Bienvenida}" FontSize="24" HorizontalOptions="Center" />
-    </StackLayout>
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource FondoApp}">
+
+    <ContentPage.Resources>
+        <!-- Pestañas: gris, y azul la que está abierta -->
+        <Style x:Key="TabInicio" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource Fuente}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextColor" Value="{StaticResource GrisOscuro}" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding EnInicio}" Value="True">
+                    <Setter Property="TextColor" Value="{StaticResource AzulMabe}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="TabAsistencias" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource Fuente}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextColor" Value="{StaticResource GrisOscuro}" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding EnAsistencias}" Value="True">
+                    <Setter Property="TextColor" Value="{StaticResource AzulMabe}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Círculo blanco de Huella y Face ID -->
+        <Style x:Key="BotonOpcion" TargetType="Border">
+            <Setter Property="WidthRequest" Value="92" />
+            <Setter Property="HeightRequest" Value="92" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 46" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="BackgroundColor" Value="White" />
+        </Style>
+
+        <!-- Botón central de la barra -->
+        <Style x:Key="BotonCentral" TargetType="Border">
+            <Setter Property="WidthRequest" Value="80" />
+            <Setter Property="HeightRequest" Value="80" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 40" />
+            <Setter Property="StrokeThickness" Value="6" />
+            <Setter Property="Stroke" Value="White" />
+            <Setter Property="BackgroundColor" Value="{StaticResource Calipso}" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Start" />
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- Dos capas: abajo la pantalla y encima las opciones de registro -->
+    <Grid SafeAreaEdges="None">
+
+        <!-- CAPA 1: encabezado, contenido y barra de abajo -->
+        <Grid RowDefinitions="Auto,*,Auto" SafeAreaEdges="None,Container,None,None">
+
+            <!-- Encabezado -->
+            <Grid ColumnDefinitions="*,Auto" Padding="24,14,24,0">
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label Text="{Binding Titulo}" FontFamily="{StaticResource FuenteSemi}" FontSize="28" />
+                    <Label Text="{Binding Fecha}" IsVisible="{Binding EnInicio}"
+                           FontSize="16" TextColor="{StaticResource GrisOscuro}" />
+                </VerticalStackLayout>
+                <Border Grid.Column="1" WidthRequest="48" HeightRequest="48" StrokeShape="RoundRectangle 24"
+                        StrokeThickness="0" BackgroundColor="{StaticResource AzulMarino}" VerticalOptions="Center"
+                        SemanticProperties.Description="Abrir perfil">
+                    <Label Text="{Binding Inicial}" FontFamily="{StaticResource FuenteSemi}" FontSize="20"
+                           TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding AbrePerfil}" />
+                    </Border.GestureRecognizers>
+                </Border>
+            </Grid>
+
+            <!-- Contenido: solo se ve la pestaña elegida -->
+            <menu:InicioView Grid.Row="1" IsVisible="{Binding EnInicio}" />
+            <Grid Grid.Row="1" IsVisible="{Binding EnAsistencias}">
+                <asistencias:AsistenciasView BindingContext="{Binding Asistencias}" />
+            </Grid>
+
+            <!-- Barra: la fila de 38 deja que el botón central sobresalga -->
+            <Grid Grid.Row="2" RowDefinitions="38,Auto" SafeAreaEdges="None">
+                <Grid Grid.Row="1" ColumnDefinitions="*,*,*" BackgroundColor="White" Padding="0,12,0,8"
+                      SafeAreaEdges="None,None,None,Container">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{StaticResource IcoInicio}" Style="{StaticResource TabInicio}"
+                               FontFamily="{StaticResource Iconos}" FontSize="22" />
+                        <Label Text="Inicio" Style="{StaticResource TabInicio}" />
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding MuestraInicio}" />
+                        </VerticalStackLayout.GestureRecognizers>
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1" Text="Registrar" FontFamily="{StaticResource FuenteSemi}" FontSize="13"
+                           HorizontalOptions="Center" VerticalOptions="End" />
+                    <VerticalStackLayout Grid.Column="2" Spacing="4">
+                        <Label Text="{StaticResource IcoAsistencias}" Style="{StaticResource TabAsistencias}"
+                               FontFamily="{StaticResource Iconos}" FontSize="22" />
+                        <Label Text="Asistencias" Style="{StaticResource TabAsistencias}" />
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding MuestraAsistencias}" />
+                        </VerticalStackLayout.GestureRecognizers>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Border Grid.RowSpan="2" Style="{StaticResource BotonCentral}"
+                        SemanticProperties.Description="Registrar asistencia">
+                    <Label Text="{StaticResource IcoHuella}" FontFamily="{StaticResource Iconos}" FontSize="34"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding AbreOpciones}" />
+                    </Border.GestureRecognizers>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- CAPA 2: opciones de registro -->
+        <Grid x:Name="panelOpciones" IsVisible="{Binding MostrarOpciones}" PropertyChanged="PanelOpcionesCambio"
+              SafeAreaEdges="None">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#8C142B3A" Offset="0" />
+                    <GradientStop Color="#A8142B3A" Offset="0.36" />
+                    <GradientStop Color="#FF142B3A" Offset="0.55" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CierraOpciones}" />
+            </Grid.GestureRecognizers>
+
+            <VerticalStackLayout VerticalOptions="End" SafeAreaEdges="None,None,None,Container">
+                <Label Text="{Binding TituloRegistrar}" FontFamily="{StaticResource FuenteSemi}" FontSize="27"
+                       TextColor="White" HorizontalOptions="Center" />
+                <Label Text="Elige cómo aprobarla" FontSize="16" TextColor="{StaticResource GrisClaro}"
+                       HorizontalOptions="Center" Margin="0,4,0,28" />
+
+                <Grid ColumnDefinitions="*,*" Padding="24,0">
+                    <VerticalStackLayout x:Name="opcionHuella" Spacing="10">
+                        <Border Style="{StaticResource BotonOpcion}">
+                            <Label Text="{StaticResource IcoHuella}" FontFamily="{StaticResource Iconos}" FontSize="44"
+                                   TextColor="{StaticResource AzulMabe}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Text="Huella" FontFamily="{StaticResource FuenteSemi}" FontSize="17"
+                               TextColor="White" HorizontalOptions="Center" />
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Registra}" CommandParameter="Huella" />
+                        </VerticalStackLayout.GestureRecognizers>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="opcionRostro" Grid.Column="1" Spacing="10">
+                        <Border Style="{StaticResource BotonOpcion}">
+                            <Image Source="ico_rostro.png" WidthRequest="46" HeightRequest="46" />
+                        </Border>
+                        <Label Text="Face ID" FontFamily="{StaticResource FuenteSemi}" FontSize="17"
+                               TextColor="White" HorizontalOptions="Center" />
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Registra}" CommandParameter="Face ID" />
+                        </VerticalStackLayout.GestureRecognizers>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Queda justo encima del botón central -->
+                <Border Style="{StaticResource BotonCentral}" Stroke="Transparent" Margin="0,24,0,0"
+                        SemanticProperties.Description="Cancelar">
+                    <Label Text="{StaticResource IcoCerrar}" FontFamily="{StaticResource Iconos}" FontSize="30"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding CierraOpciones}" />
+                    </Border.GestureRecognizers>
+                </Border>
+                <Label Text="Cancelar" FontFamily="{StaticResource FuenteSemi}" FontSize="13" TextColor="White"
+                       HorizontalOptions="Center" Margin="0,0,0,8" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
 </ContentPage>

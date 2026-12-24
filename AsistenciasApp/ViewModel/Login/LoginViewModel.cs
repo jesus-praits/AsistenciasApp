@@ -1,5 +1,4 @@
 ﻿using AsistenciasApp.Dto;
-using AsistenciasApp.Dto;
 using AsistenciasApp.Helpers;
 
 namespace AsistenciasApp.ViewModel.Login
@@ -66,7 +65,7 @@ namespace AsistenciasApp.ViewModel.Login
 
                 GuardarUsuario(respuesta);
                 await PedirPermisos();
-                var resultado = await NavigationService.NavigateAsync("//MenuLateralPage/NavigationPage/MenuPrincipalPage");
+                var resultado = await NavigationService.NavigateAsync("//NavigationPage/MenuPrincipalPage");
                 if (!resultado.Success)
                     Console.WriteLine("Error al navegar: " + resultado.Exception);
             }

@@ -27,6 +27,10 @@
             <Color x:Key="Divisor">#B9C2C9</Color>
             <Color x:Key="TextoTenue">#99415564</Color>
             <!-- placeholder: GrisOscuro al 60 % -->
+            <Color x:Key="FondoApp">#F8FBFB</Color>
+            <!-- fondo de las pantallas -->
+            <Color x:Key="RojoPraits">#C51E33</Color>
+            <!-- cerrar sesión -->
 
             <!-- Fuentes -->
             <x:String x:Key="Fuente">Outfit</x:String>
@@ -49,7 +53,10 @@
             <!-- fa-fingerprint -->
             <x:String x:Key="IcoRostro">&#xf118;</x:String>
             <!-- fa-face-smile -->
-
+            <x:String x:Key="IcoCerrar">&#xf00d;</x:String>
+            <!-- fa-xmark -->
+            <x:String x:Key="IcoRegresar">&#xf060;</x:String>
+            <!-- fa-arrow-left -->
 
             <LinearGradientBrush x:Key="FondoLogin" StartPoint="0,0" EndPoint="1,1">
                 <GradientStop Color="#FDFDFD" Offset="0" />
