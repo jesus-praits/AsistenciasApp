@@ -94,33 +94,38 @@ namespace AsistenciasApp.ViewModel.Menu
         {
         }
 
-        private void CambiarPestana(bool inicio)
+        private async void CambiarPestana(bool inicio)
         {
             EnInicio = inicio;
             Titulo = inicio ? saludo : "Asistencias";
 
+            string hoy = DateTime.Today.ToString("dddd d 'de' MMMM", espanol);
+            Fecha = char.ToUpper(hoy[0]) + hoy.Substring(1);
+
             if (inicio)
+            {
                 CargarResumen();
-            else
-                Asistencias.Cargar();
+                return;
+            }
+
+            // Primero se ve la pestaña y después se prepara la lista
+            await Task.Delay(50);
+            Asistencias.Cargar();
         }
 
         private void CargarResumen()
         {
-            string hoy = DateTime.Today.ToString("dddd d 'de' MMMM", espanol);
-            Fecha = char.ToUpper(hoy[0]) + hoy.Substring(1);
-
             DtoAsistencia? entrada = asistenciaService.ObtenerDeHoy("Entrada");
             DtoAsistencia? salida = asistenciaService.ObtenerDeHoy("Salida");
+
+            // Si después de esa salida hubo otra entrada, falta la nueva salida
+            if (entrada != null && salida != null && salida.FECHA_HORA < entrada.FECHA_HORA)
+                salida = null;
 
             HoraEntrada = entrada?.FECHA_HORA.ToString("h:mm tt", espanol) ?? "Pendiente";
             HoraSalida = salida?.FECHA_HORA.ToString("h:mm tt", espanol) ?? "Pendiente";
 
-            // Sin salida, cuenta hasta este momento
-            TimeSpan tiempo = TimeSpan.Zero;
-            if (entrada != null)
-                tiempo = (salida?.FECHA_HORA ?? DateTime.Now) - entrada.FECHA_HORA;
-
+            TimeSpan tiempo = asistenciaService.ObtenerHoras(DateTime.Today);
             HorasHoy = $"{(int)tiempo.TotalHours}:{tiempo.Minutes:00}";
         }
 

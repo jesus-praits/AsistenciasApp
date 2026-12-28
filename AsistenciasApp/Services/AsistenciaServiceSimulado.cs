@@ -25,6 +25,32 @@ namespace AsistenciasApp.Services
             return ultima?.TIPO == "Entrada" ? "Salida" : "Entrada";
         }
 
+        // Suma el tiempo entre cada entrada y su salida
+        public TimeSpan ObtenerHoras(DateTime dia)
+        {
+            TimeSpan total = TimeSpan.Zero;
+            DateTime? entrada = null;
+
+            foreach (DtoAsistencia a in asistencias.Where(a => a.FECHA_HORA.Date == dia.Date).OrderBy(a => a.FECHA_HORA))
+            {
+                if (a.TIPO == "Entrada")
+                {
+                    entrada = a.FECHA_HORA;
+                }
+                else if (entrada != null)
+                {
+                    total += a.FECHA_HORA - entrada.Value;
+                    entrada = null;
+                }
+            }
+
+            // Si hoy falta la salida, cuenta hasta este momento
+            if (entrada != null && dia.Date == DateTime.Today)
+                total += DateTime.Now - entrada.Value;
+
+            return total;
+        }
+
         // Una entrada y una salida por cada día laboral
         private static List<DtoAsistencia> CrearDatosPrueba()
         {

@@ -1,10 +1,14 @@
-﻿namespace AsistenciasApp
+﻿using System.Globalization;
+
+namespace AsistenciasApp
 {
     public partial class App : Application
     {
-        // La ventana y la primera pantalla las crea Prism (ver MauiProgram.cs)
         public App()
         {
+            CultureInfo.CurrentCulture = new CultureInfo("es-MX");
+            CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture;
+
             InitializeComponent();
         }
     }

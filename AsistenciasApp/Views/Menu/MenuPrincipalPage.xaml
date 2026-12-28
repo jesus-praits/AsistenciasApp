@@ -64,8 +64,7 @@
             <Grid ColumnDefinitions="*,Auto" Padding="24,14,24,0">
                 <VerticalStackLayout VerticalOptions="Center">
                     <Label Text="{Binding Titulo}" FontFamily="{StaticResource FuenteSemi}" FontSize="28" />
-                    <Label Text="{Binding Fecha}" IsVisible="{Binding EnInicio}"
-                           FontSize="16" TextColor="{StaticResource GrisOscuro}" />
+                    <Label Text="{Binding Fecha}" FontSize="16" TextColor="{StaticResource GrisOscuro}" />
                 </VerticalStackLayout>
                 <Border Grid.Column="1" WidthRequest="48" HeightRequest="48" StrokeShape="RoundRectangle 24"
                         StrokeThickness="0" BackgroundColor="{StaticResource AzulMarino}" VerticalOptions="Center"
@@ -120,8 +119,7 @@
         </Grid>
 
         <!-- CAPA 2: opciones de registro -->
-        <Grid x:Name="panelOpciones" IsVisible="{Binding MostrarOpciones}" PropertyChanged="PanelOpcionesCambio"
-              SafeAreaEdges="None">
+        <Grid x:Name="panelOpciones" IsVisible="False" Opacity="0" SafeAreaEdges="None">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                     <GradientStop Color="#8C142B3A" Offset="0" />
@@ -140,7 +138,8 @@
                        HorizontalOptions="Center" Margin="0,4,0,28" />
 
                 <Grid ColumnDefinitions="*,*" Padding="24,0">
-                    <VerticalStackLayout x:Name="opcionHuella" Spacing="10">
+                    <VerticalStackLayout x:Name="opcionHuella" Spacing="10"
+                     TranslationX="90" TranslationY="130" Scale="0.2">
                         <Border Style="{StaticResource BotonOpcion}">
                             <Label Text="{StaticResource IcoHuella}" FontFamily="{StaticResource Iconos}" FontSize="44"
                                    TextColor="{StaticResource AzulMabe}" HorizontalOptions="Center" VerticalOptions="Center" />
@@ -151,7 +150,8 @@
                             <TapGestureRecognizer Command="{Binding Registra}" CommandParameter="Huella" />
                         </VerticalStackLayout.GestureRecognizers>
                     </VerticalStackLayout>
-                    <VerticalStackLayout x:Name="opcionRostro" Grid.Column="1" Spacing="10">
+                    <VerticalStackLayout x:Name="opcionRostro" Grid.Column="1" Spacing="10"
+                     TranslationX="-90" TranslationY="130" Scale="0.2">
                         <Border Style="{StaticResource BotonOpcion}">
                             <Image Source="ico_rostro.png" WidthRequest="46" HeightRequest="46" />
                         </Border>

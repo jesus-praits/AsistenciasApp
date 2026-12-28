@@ -7,5 +7,6 @@ namespace AsistenciasApp.Services
         List<DtoAsistencia> ObtenerTodas();
         DtoAsistencia? ObtenerDeHoy(string tipo);
         string SiguienteTipo();
+        TimeSpan ObtenerHoras(DateTime dia);
     }
 }

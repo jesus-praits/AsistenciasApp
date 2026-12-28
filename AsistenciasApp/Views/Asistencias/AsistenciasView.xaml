@@ -2,84 +2,160 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:dto="clr-namespace:AsistenciasApp.Dto"
+             xmlns:vm="clr-namespace:AsistenciasApp.ViewModel.Asistencias"
              x:Class="AsistenciasApp.Views.Asistencias.AsistenciasView">
 
     <ContentView.Resources>
-        <!-- Botón sin seleccionar: blanco con texto azul marino -->
+        <!-- Botón sin seleccionar: transparente con texto azul marino -->
         <Style x:Key="BotonFiltro" TargetType="Button">
             <Setter Property="FontFamily" Value="{StaticResource FuenteSemi}" />
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="HeightRequest" Value="48" />
-            <Setter Property="CornerRadius" Value="24" />
-            <Setter Property="BorderWidth" Value="1" />
-            <Setter Property="BorderColor" Value="{StaticResource GrisClaro}" />
-            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="HeightRequest" Value="44" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="11" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
             <Setter Property="TextColor" Value="{StaticResource AzulMarino}" />
+        </Style>
+
+        <!-- Textos de cada registro: azul; las salidas van en azul marino -->
+        <Style x:Key="TextoRegistro" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource Fuente}" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="TextColor" Value="{StaticResource AzulMabe}" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding TIPO, x:DataType=dto:DtoAsistencia}" Value="Salida">
+                    <Setter Property="TextColor" Value="{StaticResource AzulMarino}" />
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
     </ContentView.Resources>
 
-    <Grid RowDefinitions="Auto,*" RowSpacing="16" Padding="0,18,0,0">
+    <Grid RowDefinitions="Auto,*" RowSpacing="8" Padding="0,18,0,0">
 
-        <!-- Botones: el elegido se sombrea en azul marino -->
-        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="18,0">
-            <Button Text="Entradas" Style="{StaticResource BotonFiltro}" Command="{Binding MuestraEntradas}">
-                <Button.Triggers>
-                    <DataTrigger TargetType="Button" Binding="{Binding VerEntradas}" Value="True">
-                        <Setter Property="BackgroundColor" Value="{StaticResource AzulMarino}" />
-                        <Setter Property="TextColor" Value="White" />
-                    </DataTrigger>
-                </Button.Triggers>
-            </Button>
-            <Button Grid.Column="1" Text="Salidas" Style="{StaticResource BotonFiltro}" Command="{Binding MuestraSalidas}">
-                <Button.Triggers>
-                    <DataTrigger TargetType="Button" Binding="{Binding VerEntradas}" Value="False">
-                        <Setter Property="BackgroundColor" Value="{StaticResource AzulMarino}" />
-                        <Setter Property="TextColor" Value="White" />
-                    </DataTrigger>
-                </Button.Triggers>
-            </Button>
-        </Grid>
+        <!-- Filtro: el botón elegido se sombrea en azul marino -->
+        <Border Margin="24,0" Padding="4" StrokeThickness="0" StrokeShape="RoundRectangle 14"
+                BackgroundColor="{StaticResource FondoFiltro}">
+            <Grid ColumnDefinitions="*,*,*">
+                <Button Text="Todas" Style="{StaticResource BotonFiltro}"
+                        Command="{Binding CambiaFiltro}" CommandParameter="Todas">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding Filtro}" Value="Todas">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AzulMarino}" />
+                            <Setter Property="TextColor" Value="White" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Grid.Column="1" Text="Entradas" Style="{StaticResource BotonFiltro}"
+                        Command="{Binding CambiaFiltro}" CommandParameter="Entrada">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding Filtro}" Value="Entrada">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AzulMarino}" />
+                            <Setter Property="TextColor" Value="White" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Grid.Column="2" Text="Salidas" Style="{StaticResource BotonFiltro}"
+                        Command="{Binding CambiaFiltro}" CommandParameter="Salida">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding Filtro}" Value="Salida">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AzulMarino}" />
+                            <Setter Property="TextColor" Value="White" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+            </Grid>
+        </Border>
 
-        <!-- Lista: repite la tarjeta por cada asistencia -->
-        <CollectionView Grid.Row="1" ItemsSource="{Binding ListaAsistencias}">
+        <!-- Lista agrupada: encabezado por semana y un renglón por día -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Semanas}" IsGrouped="True">
             <CollectionView.EmptyView>
                 <Label Text="No hay registros" HorizontalOptions="Center" Margin="0,40" />
             </CollectionView.EmptyView>
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
-            </CollectionView.ItemsLayout>
+
+            <!-- Encabezado de la semana -->
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate x:DataType="vm:SemanaAsistencia">
+                    <Grid ColumnDefinitions="*,Auto" Margin="24,16,24,0">
+                        <Label Text="{Binding Titulo}" FontFamily="{StaticResource FuenteSemi}" FontSize="17" />
+                        <Label Grid.Column="1" Text="{Binding Detalle}" FontSize="15"
+                               TextColor="{StaticResource GrisOscuro}" VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+
+            <!-- Día -->
             <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="dto:DtoAsistencia">
-                    <Border Margin="18,0" Padding="16" StrokeShape="RoundRectangle 14"
-                        Stroke="{StaticResource GrisClaro}" BackgroundColor="White">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <DataTemplate x:DataType="vm:DiaAsistencia">
+                    <Grid ColumnDefinitions="40,*,Auto" ColumnSpacing="8" RowDefinitions="Auto,1" RowSpacing="12"
+                          Margin="24,12,24,0">
 
-                            <!-- Datos -->
-                            <VerticalStackLayout Spacing="4">
-                                <Label Text="{Binding TIPO}" FontFamily="{StaticResource FuenteNegrita}"
-                                       FontSize="17" TextColor="{StaticResource AzulMabe}" />
-                                <Label Text="{Binding FECHA_HORA, StringFormat='Fecha: {0:dd/MM/yyyy}'}" />
-                                <Label Text="{Binding FECHA_HORA, StringFormat='Hora: {0:hh:mm tt}'}" />
-                                <Label Text="{Binding ID_DISPOSITIVO, StringFormat='Dispositivo: {0}'}"
-                                       FontSize="12" TextColor="{StaticResource GrisOscuro}" />
-                            </VerticalStackLayout>
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="{Binding Fecha, StringFormat='{0:%d}'}" FontFamily="{StaticResource FuenteSemi}"
+                                   FontSize="26" />
+                            <Label Text="{Binding Fecha, StringFormat='{0:ddd}'}" FontSize="14"
+                                   TextColor="{StaticResource GrisOscuro}" />
+                        </VerticalStackLayout>
 
-                            <!-- Aprobada con: huella, o rostro si es Face ID -->
-                            <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
-                                <Label Text="{StaticResource IcoHuella}" FontFamily="{StaticResource Iconos}"
-                                       FontSize="32" TextColor="{StaticResource Calipso}" HorizontalOptions="Center">
-                                    <Label.Triggers>
-                                        <DataTrigger TargetType="Label" Binding="{Binding APROBADA_CON}" Value="Face ID">
-                                            <Setter Property="Text" Value="{StaticResource IcoRostro}" />
-                                        </DataTrigger>
-                                    </Label.Triggers>
-                                </Label>
-                                <Label Text="{Binding APROBADA_CON}" FontSize="12" HorizontalOptions="Center" />
-                            </VerticalStackLayout>
-                        </Grid>
-                    </Border>
+                        <!-- Un renglón por cada entrada o salida del día -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center"
+                                             BindableLayout.ItemsSource="{Binding Registros}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="dto:DtoAsistencia">
+                                    <Grid ColumnDefinitions="16,56,78,*" ColumnSpacing="6">
+                                        <Label Text="{StaticResource IcoEntrada}" Style="{StaticResource TextoRegistro}"
+                                               FontFamily="{StaticResource Iconos}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding TIPO}" Value="Salida">
+                                                    <Setter Property="Text" Value="{StaticResource IcoSalida}" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <Label Grid.Column="1" Text="{Binding TIPO}" Style="{StaticResource TextoRegistro}" />
+                                        <Label Grid.Column="2" Text="{Binding FECHA_HORA, StringFormat='{0:h:mm tt}'}"
+                                               Style="{StaticResource TextoRegistro}" FontFamily="{StaticResource FuenteSemi}" />
+
+                                        <!-- Aprobada con: huella, o rostro si es Face ID -->
+                                        <Label Grid.Column="3" Text="{StaticResource IcoHuella}" FontFamily="{StaticResource Iconos}"
+                                               FontSize="16" TextColor="{StaticResource AzulMabe}" VerticalOptions="Center"
+                                               SemanticProperties.Description="Aprobada con huella">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding APROBADA_CON}" Value="Face ID">
+                                                    <Setter Property="IsVisible" Value="False" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <Image Grid.Column="3" Source="ico_rostro.png" WidthRequest="17" HeightRequest="17"
+                                               HorizontalOptions="Start" VerticalOptions="Center" IsVisible="False"
+                                               SemanticProperties.Description="Aprobada con Face ID">
+                                            <Image.Triggers>
+                                                <DataTrigger TargetType="Image" Binding="{Binding APROBADA_CON}" Value="Face ID">
+                                                    <Setter Property="IsVisible" Value="True" />
+                                                </DataTrigger>
+                                            </Image.Triggers>
+                                        </Image>
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="2" Text="{Binding Horas}" FontSize="15" VerticalOptions="Center"
+                               TextColor="{StaticResource GrisOscuro}" />
+
+                        <BoxView Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource Linea}" />
+                    </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
+
+            <!-- Al final de la lista -->
+            <CollectionView.Footer>
+                <HorizontalStackLayout Spacing="8" Margin="24,16">
+                    <Label Text="{StaticResource IcoTelefono}" FontFamily="{StaticResource Iconos}" FontSize="14"
+                           TextColor="{StaticResource GrisOscuro}" VerticalOptions="Center" />
+                    <Label Text="{Binding Dispositivo}" FontSize="14" TextColor="{StaticResource GrisOscuro}" />
+                </HorizontalStackLayout>
+            </CollectionView.Footer>
         </CollectionView>
     </Grid>
 </ContentView>

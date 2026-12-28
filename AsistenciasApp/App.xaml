@@ -31,6 +31,8 @@
             <!-- fondo de las pantallas -->
             <Color x:Key="RojoPraits">#C51E33</Color>
             <!-- cerrar sesión -->
+            <Color x:Key="FondoFiltro">#E6EEF0</Color>
+            <!-- fondo del filtro de asistencias -->
 
             <!-- Fuentes -->
             <x:String x:Key="Fuente">Outfit</x:String>
@@ -57,6 +59,12 @@
             <!-- fa-xmark -->
             <x:String x:Key="IcoRegresar">&#xf060;</x:String>
             <!-- fa-arrow-left -->
+            <x:String x:Key="IcoEntrada">&#xf2f6;</x:String>
+            <!-- fa-right-to-bracket -->
+            <x:String x:Key="IcoSalida">&#xf2f5;</x:String>
+            <!-- fa-right-from-bracket -->
+            <x:String x:Key="IcoTelefono">&#xf3cf;</x:String>
+            <!-- fa-mobile-screen-button -->
 
             <LinearGradientBrush x:Key="FondoLogin" StartPoint="0,0" EndPoint="1,1">
                 <GradientStop Color="#FDFDFD" Offset="0" />
