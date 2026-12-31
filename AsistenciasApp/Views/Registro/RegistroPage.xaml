@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:registro="clr-namespace:AsistenciasApp.Views.Registro"
+             x:Class="AsistenciasApp.Views.Registro.RegistroPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White">
+
+    <ContentPage.Resources>
+        <!-- Regresar y título: azul marino, y blanco cuando atrás está la cámara -->
+        <Style x:Key="TextoEncabezado" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource FuenteSemi}" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="TextColor" Value="{StaticResource AzulMarino}" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding ConRostro}" Value="True">
+                    <Setter Property="TextColor" Value="White" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Datos bloqueados: son etiquetas, así que nadie los puede cambiar -->
+        <Style x:Key="NombreCampo" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource Fuente}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextColor" Value="{StaticResource GrisOscuro}" />
+        </Style>
+        <Style x:Key="ValorCampo" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource FuenteSemi}" />
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="TextColor" Value="{StaticResource AzulMarino}" />
+        </Style>
+        <Style x:Key="Candado" TargetType="Label">
+            <Setter Property="Text" Value="{StaticResource IcoCandado}" />
+            <Setter Property="FontFamily" Value="{StaticResource Iconos}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextColor" Value="{StaticResource Divisor}" />
+            <Setter Property="HorizontalOptions" Value="End" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto" SafeAreaEdges="None">
+
+        <!-- FACE ID: cámara, foto tomada y óvalo, una capa sobre otra -->
+        <Grid IsVisible="{Binding ConRostro}" BackgroundColor="{StaticResource AzulMarino}" SafeAreaEdges="None">
+            <ContentView x:Name="marcoCamara" />
+            <!-- ScaleX="-1": voltea la foto para que se vea como espejo, igual que el video -->
+            <Image x:Name="imagenFoto" IsVisible="False" Aspect="AspectFill" ScaleX="-1" />
+            <GraphicsView InputTransparent="True">
+                <GraphicsView.Drawable>
+                    <registro:OvaloRostro />
+                </GraphicsView.Drawable>
+            </GraphicsView>
+        </Grid>
+
+        <!-- HUELLA: círculos con el ícono -->
+        <Grid IsVisible="{Binding ConHuella}" BackgroundColor="#E0F0F4" SafeAreaEdges="None">
+            <Border WidthRequest="250" HeightRequest="250" StrokeShape="RoundRectangle 125" StrokeThickness="0"
+                    BackgroundColor="#CFE8EC" HorizontalOptions="Center" VerticalOptions="Center" TranslationY="22">
+                <Border WidthRequest="190" HeightRequest="190" StrokeShape="RoundRectangle 95" StrokeThickness="0"
+                        BackgroundColor="White" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="{StaticResource IcoHuella}" FontFamily="{StaticResource Iconos}" FontSize="108"
+                           TextColor="{StaticResource AzulMabe}" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+            </Border>
+        </Grid>
+
+        <!-- Encabezado -->
+        <HorizontalStackLayout VerticalOptions="Start" Padding="24,4,24,0" SafeAreaEdges="None,Container,None,None">
+            <Label Text="{StaticResource IcoRegresar}" Style="{StaticResource TextoEncabezado}"
+                   FontFamily="{StaticResource Iconos}" FontSize="21" WidthRequest="40" HeightRequest="48"
+                   VerticalTextAlignment="Center" SemanticProperties.Description="Regresar">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Regresa}" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Text="{Binding Titulo}" Style="{StaticResource TextoEncabezado}" />
+        </HorizontalStackLayout>
+
+        <!-- Hoja blanca: sube 28 para que sus esquinas queden sobre la cámara -->
+        <Border Grid.Row="1" Margin="0,-28,0,0" StrokeShape="RoundRectangle 28,28,0,0" StrokeThickness="0"
+                BackgroundColor="White" SafeAreaEdges="None">
+            <VerticalStackLayout Padding="24,22,24,18" Spacing="16" SafeAreaEdges="None,None,None,Container">
+
+                <!-- Qué hacer, o qué falta -->
+                <Label Text="{Binding Mensaje}" FontFamily="{StaticResource FuenteSemi}" FontSize="17" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="20" RowDefinitions="Auto,Auto" RowSpacing="14">
+                    <VerticalStackLayout>
+                        <Label Text="Fecha" Style="{StaticResource NombreCampo}" />
+                        <Grid HeightRequest="32">
+                            <Label Text="{Binding Fecha}" Style="{StaticResource ValorCampo}" />
+                            <Label Style="{StaticResource Candado}" />
+                        </Grid>
+                        <BoxView Style="{StaticResource Linea}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="Hora" Style="{StaticResource NombreCampo}" />
+                        <Grid HeightRequest="32">
+                            <Label Text="{Binding Hora}" Style="{StaticResource ValorCampo}" />
+                            <Label Style="{StaticResource Candado}" />
+                        </Grid>
+                        <BoxView Style="{StaticResource Linea}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="1">
+                        <Label Text="Latitud" Style="{StaticResource NombreCampo}" />
+                        <Grid HeightRequest="32">
+                            <Label Text="{Binding Latitud}" Style="{StaticResource ValorCampo}" />
+                            <Label Style="{StaticResource Candado}" />
+                        </Grid>
+                        <BoxView Style="{StaticResource Linea}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                        <Label Text="Longitud" Style="{StaticResource NombreCampo}" />
+                        <Grid HeightRequest="32">
+                            <Label Text="{Binding Longitud}" Style="{StaticResource ValorCampo}" />
+                            <Label Style="{StaticResource Candado}" />
+                        </Grid>
+                        <BoxView Style="{StaticResource Linea}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Botón: se atenúa mientras trabaja -->
+                <Border BackgroundColor="{StaticResource Calipso}" StrokeShape="RoundRectangle 29" StrokeThickness="0"
+                        HeightRequest="58" Margin="0,6,0,0">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsRunning}" Value="True">
+                            <Setter Property="Opacity" Value="0.5" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <HorizontalStackLayout Spacing="12" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label Text="{StaticResource IcoCamara}" IsVisible="{Binding ConRostro}"
+                               FontFamily="{StaticResource Iconos}" FontSize="20" VerticalOptions="Center" />
+                        <Label Text="{StaticResource IcoHuella}" IsVisible="{Binding ConHuella}"
+                               FontFamily="{StaticResource Iconos}" FontSize="22" VerticalOptions="Center" />
+                        <Label Text="Registrar asistencia" FontFamily="{StaticResource FuenteSemi}" FontSize="18"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Registra}" />
+                    </Border.GestureRecognizers>
+                </Border>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

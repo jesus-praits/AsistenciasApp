@@ -51,6 +51,13 @@ namespace AsistenciasApp.Services
             return total;
         }
 
+        // Aquí se mandará al servidor; por ahora se guarda mientras la app esté abierta
+        public void Registrar(DtoAsistencia asistencia)
+        {
+            asistencias.Add(asistencia);
+        }
+
+
         // Una entrada y una salida por cada día laboral
         private static List<DtoAsistencia> CrearDatosPrueba()
         {

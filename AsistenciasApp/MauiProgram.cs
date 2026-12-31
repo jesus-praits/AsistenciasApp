@@ -1,12 +1,15 @@
 ﻿using AsistenciasApp.Effects;
+using AsistenciasApp.Services;
 using AsistenciasApp.ViewModel.Login;
 using AsistenciasApp.ViewModel.Menu;
+using AsistenciasApp.ViewModel.Perfil;
 using AsistenciasApp.Views.Login;
 using AsistenciasApp.Views.Menu;
-using Microsoft.Extensions.Logging;
-using AsistenciasApp.Services;
-using AsistenciasApp.ViewModel.Perfil;
 using AsistenciasApp.Views.Perfil;
+using CommunityToolkit.Maui;
+using AsistenciasApp.ViewModel.Registro;
+using AsistenciasApp.Views.Registro;
+using Microsoft.Extensions.Logging;
 
 
 namespace AsistenciasApp
@@ -18,6 +21,7 @@ namespace AsistenciasApp
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkitCamera()
                 .UsePrism(prism =>
                 {
                     // Primero registra las pantallas y después abre la primera
@@ -55,6 +59,7 @@ namespace AsistenciasApp
             containerRegistry.RegisterForNavigation<NavigationPage>();
             containerRegistry.RegisterForNavigation<LoginPage, LoginViewModel>();
             containerRegistry.RegisterForNavigation<MenuPrincipalPage, MenuPrincipalViewModel>();
+            containerRegistry.RegisterForNavigation<RegistroPage, RegistroViewModel>();
             containerRegistry.RegisterForNavigation<PerfilPage, PerfilViewModel>();
 
             containerRegistry.RegisterSingleton<IAsistenciaService, AsistenciaServiceSimulado>();

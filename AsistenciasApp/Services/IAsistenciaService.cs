@@ -8,5 +8,6 @@ namespace AsistenciasApp.Services
         DtoAsistencia? ObtenerDeHoy(string tipo);
         string SiguienteTipo();
         TimeSpan ObtenerHoras(DateTime dia);
+        void Registrar(DtoAsistencia asistencia);
     }
 }

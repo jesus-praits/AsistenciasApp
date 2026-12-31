@@ -135,11 +135,15 @@ namespace AsistenciasApp.ViewModel.Menu
             MostrarOpciones = true;
         }
 
-        // Por ahora solo avisa; en la siguiente parte abrirá la pantalla de registro
+        // Abre la pantalla de registro y le dice qué método eligió el usuario
         private async void Registrar(string metodo)
         {
             MostrarOpciones = false;
-            await PageDialogService.DisplayAlertAsync(TituloRegistrar, "Aquí se abrirá el registro con " + metodo + ".", "OK");
+
+            var parametros = new NavigationParameters { { "Metodo", metodo } };
+            var resultado = await NavigationService.NavigateAsync("RegistroPage", parametros);
+            if (!resultado.Success)
+                Console.WriteLine("Error al navegar: " + resultado.Exception);
         }
 
         private async void AbrirPerfil()
